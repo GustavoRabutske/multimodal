@@ -1,0 +1,9 @@
+streamlit
+google-generativeai
+pinecone
+transformers
+torch
+pillow
+python-dotenv
+numpy
+requests
