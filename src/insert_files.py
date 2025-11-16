@@ -1,11 +1,14 @@
-# Salve este arquivo como src/insert_files.py
 import os
 import google.generativeai as genai
-from pinecone import Pinecone, ServerlessSpec # Corrigido: Importa ServerlessSpec
+from pinecone import Pinecone, ServerlessSpec 
 from transformers import CLIPModel, CLIPProcessor
 from PIL import Image
 import numpy as np
 from dotenv import load_dotenv
+
+#EXECUTE ESSE SCRIPT APENAS PARA INSERIR OS ARQUIVOS INICIAIS NO BANCO DE DADOS PINECONE
+#VOCÊ DEVE CRIAR UMA PASTA 'images/' NA RAIZ DO PROJETO E COLOCAR AS IMAGENS LÁ
+#CADA IMAGEM DEVE TER O NOME EXATO CONFORME INDICADO NO DICIONÁRIO 'VEICULOS_PARA_CADASTRAR'
 
 # --- Configuração ---
 load_dotenv()

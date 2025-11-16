@@ -1,4 +1,3 @@
-# Salve este arquivo como app_streamlit.py
 import os
 import streamlit as st
 import google.generativeai as genai
@@ -10,7 +9,7 @@ import numpy as np
 from PIL import Image
 
 # --- Configuração da Página ---
-st.set_page_config(layout="wide", page_title="Assistente de Vendas de Carros")
+st.set_page_config(layout="wide", page_title="Assistente de Carros Multimodal!", page_icon="🚗")
 
 # --- Inicialização e Carregamento de Modelos (Cacheado) ---
 
@@ -231,23 +230,15 @@ with st.sidebar:
     para encontrar carros por descrição e imagem.
     """)
     
-    with st.expander("Ver README.md completo"):
-        try:
-            with open("README.md", "r", encoding="utf-8") as f:
-                readme_content = f.read()
-            st.markdown(readme_content)
-        except FileNotFoundError:
-            st.warning("Arquivo README.md não encontrado.")
+    # Bloco 'st.expander' removido daqui
 
     st.markdown("---") 
     st.markdown(
         """
         <div style="text-align: left; color: #888; font-size: 0.9rem; padding-top: 10px;">
-            <b>Desenvolvido por (Seu Nome)</b><br>
-            <a href="https://github.com/seu-usuario/seu-repositorio" target="_blank" style="text-decoration: none; color: #0088CC;">
-                🐙 GitHub do Projeto
-            </a><br>
-            <a href="https://www.linkedin.com/in/seu-usuario/" target="_blank" style="text-decoration: none; color: #0088CC;">
+            <b>Desenvolvido por Gustavo Rabutske</b><br>
+            <br>
+            <a href="https://www.linkedin.com/in/gustavo-rabutske-06668b231/" target="_blank" style="text-decoration: none; color: #0088CC;">
                 💼 Meu LinkedIn
             </a>
         </div>
@@ -304,10 +295,8 @@ with tab_chat:
                 st.markdown(prompt)
         log(f"[Usuário] Enviou: {prompt}")
 
-        # --- INÍCIO DA CORREÇÃO ---
         # Lista para coletar imagens APENAS deste turno
         current_turn_images = []
-        # --- FIM DA CORREÇÃO ---
 
         # Envia para a IA e processa a resposta
         try:
@@ -335,15 +324,11 @@ with tab_chat:
                             function_result = function_implementations[call.name](**dict(call.args))
                             log(f"[Sistema] Resultado da função: {function_result}")
                             
-                            # --- INÍCIO DA CORREÇÃO ---
-                            # Se a função foi 'mostrar_imagem' e teve sucesso,
-                            # guardamos o 'path' validado na lista deste turno.
                             if call.name == "mostrar_imagem" and function_result.get("status") == "sucesso":
                                 path_validado = function_result.get("path")
                                 if path_validado and path_validado not in current_turn_images:
                                     current_turn_images.append(path_validado)
                                     log(f"[Sistema] Imagem {path_validado} marcada para exibição neste turno.")
-                            # --- FIM DA CORREÇÃO ---
                             
                             function_response_part = {
                                 "function_response": {
@@ -375,10 +360,8 @@ with tab_chat:
             final_text = ai_response.text
             log(f"[IA] Resposta final: {final_text}")
             
-            # --- INÍCIO DA CORREÇÃO ---
-            # Removemos a busca no log e usamos a lista do turno atual
+        
             images_to_display = current_turn_images
-            # --- FIM DA CORREÇÃO ---
             
             with chat_container:
                 with st.chat_message("assistant"):
@@ -388,7 +371,6 @@ with tab_chat:
                             st.image(img_path, width=400, caption=f"Visualização: {os.path.basename(img_path)}")
                             log(f"[Sistema] Exibindo imagem {img_path} no chat.")
                             
-            # Salva no histórico com as imagens corretas deste turno
             st.session_state.messages.append({"role": "assistant", "content": final_text, "images": images_to_display})
 
         except Exception as e:
@@ -402,9 +384,9 @@ with tab_gallery:
     st.markdown("Veja uma amostra dos veículos atualmente no banco de dados.")
     st.markdown("---")
 
-    if st.button("Recarregar Galeria"):
-        st.cache_data.clear()
-        st.rerun()
+    #if st.button("Recarregar Galeria"):
+    #   st.cache_data.clear()
+    #  st.rerun()
     
     with st.spinner("Carregando veículos da garagem... 🖼️"):
         gallery_items = get_gallery_images(top_k=20)
